@@ -22,3 +22,6 @@ docs/verify/*.json
 # stray scan artefacts
 hunt.json
 report/
+
+# assembled website (see docs/WEBSITE.md)
+_site/

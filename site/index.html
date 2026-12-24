@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AgentReady — Is this site ready for AI agents?</title>
+  <meta name="description" content="A Claude Code skill and zero-dependency Python scanner that scores any URL 0–5 across 30 AI-agent readiness checks, then generates the robots.txt, llms.txt and .well-known files needed to move up.">
+  <link rel="canonical" href="https://matteobaccan.github.io/AgentReady/">
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="alternate" type="text/plain" href="llms.txt" title="llms.txt">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AgentReady">
+  <meta property="og:title" content="AgentReady — Is this site ready for AI agents?">
+  <meta property="og:description" content="Score any URL 0–5 across 30 checks, then generate the exact files needed to move up.">
+  <meta property="og:url" content="https://matteobaccan.github.io/AgentReady/">
+  <meta property="og:image" content="https://matteobaccan.github.io/AgentReady/assets/social-preview.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://matteobaccan.github.io/AgentReady/assets/social-preview.png">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "AgentReady",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Windows, macOS, Linux",
+    "description": "Scores any URL 0–5 across 30 AI-agent readiness checks and generates the files needed to move up.",
+    "url": "https://matteobaccan.github.io/AgentReady/",
+    "codeRepository": "https://github.com/matteobaccan/AgentReady",
+    "license": "https://opensource.org/licenses/MIT",
+    "author": { "@type": "Person", "name": "Matteo Baccan" },
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="./" aria-label="AgentReady home">
+        <img src="assets/logo.svg" alt="" width="28" height="28">
+        <span>Agent<em>Ready</em></span>
+      </a>
+      <nav aria-label="Primary">
+        <a href="#install">Install</a>
+        <a href="#ladder">Ladder</a>
+        <a href="#checks">Checks</a>
+        <a href="#templates">Templates</a>
+        <a class="btn btn-ghost" href="https://github.com/matteobaccan/AgentReady">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="eyebrow">Claude Code skill · Python 3.8+ stdlib · MIT</p>
+          <h1>Is this site ready for <span class="accent">AI&nbsp;agents</span>?</h1>
+          <p class="lead">AgentReady scores any URL <strong>0–5 across 30 checks</strong>, then
+            generates the exact <code>robots.txt</code>, <code>llms.txt</code>,
+            <code>.well-known/*</code> files and server rules needed to move up.</p>
+          <div class="cta">
+            <a class="btn btn-primary" href="#install">Get started</a>
+            <a class="btn btn-ghost" href="https://github.com/matteobaccan/AgentReady">View on GitHub</a>
+          </div>
+          <p class="note">The 22 core checks and the level ladder reproduce
+            <a href="https://isitagentready.com">isitagentready.com</a> (Cloudflare);
+            8 extended checks cover what agents depend on but that scanner does not score.</p>
+        </div>
+
+        <figure class="terminal" aria-label="Example scanner output">
+          <div class="term-bar"><i></i><i></i><i></i><span>agent_ready_scan.py</span></div>
+<pre><code><span class="dim">$</span> python agent_ready_scan.py example.com
+
+<span class="dim">Agent Readiness:</span> https://example.com
+<span class="hl">Level 2/5 - Bot-Aware</span>
+
+## Discoverability
+  <span class="ok">[PASS]</span> robotsTxt     robots.txt valid
+  <span class="ok">[PASS]</span> sitemap       sitemap.xml valid
+  <span class="ko">[FAIL]</span> linkHeaders   no Link headers
+  <span class="na">[n/a ]</span> dnsAid        SERVFAIL
+
+Next level -&gt; 3 Agent-Readable
+  * markdownNegotiation</code></pre>
+        </figure>
+      </div>
+    </section>
+
+    <section id="install" class="section">
+      <div class="wrap">
+        <h2>Install</h2>
+        <div class="cards three">
+          <article class="card">
+            <h3>As a plugin <span class="tag">recommended</span></h3>
+<pre><code>/plugin marketplace add matteobaccan/AgentReady
+/plugin install agent-ready@agentready</code></pre>
+          </article>
+          <article class="card">
+            <h3>As a personal skill</h3>
+<pre><code># macOS / Linux
+cp -r skills/agent-ready ~/.claude/skills/
+
+# Windows PowerShell
+Copy-Item -Recurse skills\agent-ready `
+  $env:USERPROFILE\.claude\skills\</code></pre>
+          </article>
+          <article class="card">
+            <h3>Scanner on its own</h3>
+<pre><code>python skills/agent-ready/scripts/agent_ready_scan.py \
+  example.com --markdown report.md --json report.json</code></pre>
+            <p class="small">No dependencies. Exit code 0 at level ≥ 1 — usable as a CI gate.</p>
+          </article>
+        </div>
+        <p class="small">Then just ask Claude: <em>“is example.com agent-ready?”</em>,
+          <em>“generate the .well-known files to get us to level 4”</em>.</p>
+      </div>
+    </section>
+
+    <section id="ladder" class="section alt">
+      <div class="wrap">
+        <h2>The 0–5 ladder</h2>
+        <p class="lead small-lead">Sequential: a check that would satisfy a higher rung does not count until
+          every lower rung is satisfied. Validated against 20 reference reports — <strong>20/20 levels reproduced</strong>.</p>
+        <ol class="ladder" reversed start="5">
+          <li><b>5</b><div><h3>Agent-Native</h3><p>+ <code>oauthDiscovery</code></p></div></li>
+          <li><b>4</b><div><h3>Agent-Integrated</h3><p>+ any one of <code>apiCatalog</code> <code>mcpServerCard</code> <code>a2aAgentCard</code> <code>agentSkills</code></p></div></li>
+          <li><b>3</b><div><h3>Agent-Readable</h3><p>+ <code>markdownNegotiation</code></p></div></li>
+          <li><b>2</b><div><h3>Bot-Aware</h3><p>+ <code>robotsTxtAiRules</code> + <code>contentSignals</code></p></div></li>
+          <li><b>1</b><div><h3>Basic Web Presence</h3><p><code>robotsTxt</code> + <code>sitemap</code></p></div></li>
+          <li><b>0</b><div><h3>Not Ready</h3><p>—</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="checks" class="section">
+      <div class="wrap">
+        <h2>What it checks</h2>
+        <div class="cards two">
+          <article class="card"><h3>Discoverability</h3><p><code>robotsTxt</code> <code>sitemap</code> <code>linkHeaders</code> <code>dnsAid</code></p></article>
+          <article class="card"><h3>Content Accessibility</h3><p><code>markdownNegotiation</code></p></article>
+          <article class="card"><h3>Bot Access Control</h3><p><code>robotsTxtAiRules</code> <code>contentSignals</code> <code>webBotAuth</code></p></article>
+          <article class="card"><h3>API, Auth &amp; MCP Discovery</h3><p><code>apiCatalog</code> <code>oauthDiscovery</code> <code>oauthProtectedResource</code> <code>authMd</code> <code>mcpServerCard</code> <code>a2aAgentCard</code> <code>agentSkills</code> <code>webMcp</code> <code>ard</code></p></article>
+          <article class="card"><h3>Commerce</h3><p><code>x402</code> <code>mpp</code> <code>ucp</code> <code>acp</code> <code>ap2</code></p></article>
+          <article class="card"><h3>Extended <span class="tag">not scored</span></h3><p><code>llmsTxt</code> <code>structuredData</code> <code>htmlSemantics</code> <code>serverRendered</code> <code>transport</code> <code>statusSanity</code> <code>securityTxt</code> <code>feed</code></p></article>
+        </div>
+        <p class="small">Every check — probe, pass condition, fix, spec link — is documented in
+          <a href="https://github.com/matteobaccan/AgentReady/blob/main/skills/agent-ready/references/checks.md">checks.md</a>.</p>
+      </div>
+    </section>
+
+    <section id="templates" class="section alt">
+      <div class="wrap">
+        <h2>Templates you can deploy</h2>
+        <p class="lead small-lead">A fill-in-the-blanks version of every file a site needs, written against the primary specifications.</p>
+        <div class="cards three">
+          <article class="card"><h3>Root files</h3><p><code>robots.txt</code> <code>llms.txt</code> <code>auth.md</code></p></article>
+          <article class="card"><h3>.well-known</h3><p><code>ai-catalog.json</code> <code>mcp.json</code> <code>agent-card.json</code> <code>api-catalog.json</code> <code>agent-skills/index.json</code> <code>security.txt</code></p></article>
+          <article class="card"><h3>Snippets</h3><p>Serving recipes for Cloudflare, nginx, Apache, Express, Next.js, Netlify · WebMCP · JSON-LD</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <h2>Standards covered</h2>
+        <p class="standards">RFC 9309 · RFC 8288 · RFC 7763 · RFC 9727 · RFC 8414 · RFC 9728 · RFC 9421 · RFC 9116 ·
+          Content Signals · llms.txt · MCP · A2A · ARD · WebMCP · DNS-AID · auth.md · x402 · MPP · UCP · ACP · AP2</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <p>MIT licensed · by <a href="https://github.com/matteobaccan">Matteo Baccan</a> ·
+        <a href="https://github.com/matteobaccan/AgentReady">Source on GitHub</a></p>
+      <p class="small">Not affiliated with or endorsed by Cloudflare. The scoring model of
+        isitagentready.com was recovered from its public API — see
+        <a href="https://github.com/matteobaccan/AgentReady/blob/main/docs/METHODOLOGY.md">METHODOLOGY.md</a>.</p>
+    </div>
+  </footer>
+</body>
+</html>

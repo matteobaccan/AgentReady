@@ -20,6 +20,7 @@ different thing and live in
 | D7 | **No Claude attribution in commits** | The repo owner is the author of record. | Trivial. |
 | D8 | **Level rules derived from per-check results, not from `nextLevel`** | The reference's `nextLevel.requirements` is an advisory fix list, not the gate — `vercel.com` is level 5 while failing `authMd`, which that field lists as a requirement for every level-4 site. Deriving from it produced a ladder that matched four fixtures and broke on the fifth. See `METHODOLOGY.md` §2. | Low, but redoing it means re-collecting fixtures. |
 | D9 | **`a2aAgentCard` warns, rather than passes, on the legacy `/.well-known/agent.json` path** | `cloudflare.com` publishes a real card there. Passing it would diverge from the reference's level; ignoring it would hide something true. Warning does both jobs: the level agrees, and the site learns its card is where current-spec agents will not look. | Trivial. |
+| D11 | **Website: one static page in `site/`, deployed to GitHub Pages by Actions** | No build tool or dependencies, matching D2. Brand assets are copied from `docs/assets/` at build time so they exist once. The social preview SVG is the source; the committed PNG is guarded under 1 MB by `verify_assets.py`. See `WEBSITE.md`. | Trivial. |
 
 ### D10 · The level-4 and level-5 rules *(resolved — was the open question O3)*
 

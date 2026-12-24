@@ -2,6 +2,7 @@
 
 [![CI](https://github.com/matteobaccan/AgentReady/actions/workflows/ci.yml/badge.svg)](https://github.com/matteobaccan/AgentReady/actions/workflows/ci.yml)
 [![Parity](https://github.com/matteobaccan/AgentReady/actions/workflows/parity.yml/badge.svg)](https://github.com/matteobaccan/AgentReady/actions/workflows/parity.yml)
+[![Website](https://github.com/matteobaccan/AgentReady/actions/workflows/pages.yml/badge.svg)](https://matteobaccan.github.io/AgentReady/)
 
 A Claude Code skill that answers **"is this site ready for AI agents?"** — and
 then fixes it.
@@ -147,6 +148,7 @@ x402 · MPP · UCP · ACP · AP2
 | [`docs/METHODOLOGY.md`](docs/METHODOLOGY.md) | How the check list, probe paths and level ladder were recovered from the reference tool's public API; deliberate divergences; how to reproduce all of it |
 | [`docs/SOURCES.md`](docs/SOURCES.md) | Every spec and endpoint relied on, each marked as read directly or cited from a search listing, with a link-check date |
 | [`docs/DECISIONS.md`](docs/DECISIONS.md) | Decisions already made and why; the ones still open, with recommendations |
+| [`docs/WEBSITE.md`](docs/WEBSITE.md) | The project website (<https://matteobaccan.github.io/AgentReady/>) and GitHub social preview: how they are built, deployed via Actions, activated and updated |
 | [`skills/agent-ready/references/checks.md`](skills/agent-ready/references/checks.md) | All 30 checks: probe, pass condition, fix, spec link |
 | [`skills/agent-ready/references/levels.md`](skills/agent-ready/references/levels.md) | The ladder, its validation, a prioritised backlog, the sensible ceiling per site type |
 | [`skills/agent-ready/references/site-decisions.md`](skills/agent-ready/references/site-decisions.md) | The four questions that are the site owner's call, not the auditor's |

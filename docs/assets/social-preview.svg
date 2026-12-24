@@ -1,0 +1,208 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640"
+     role="img" aria-label="AgentReady — Is this site ready for AI agents?">
+  <title>AgentReady — GitHub Social Preview</title>
+  <desc>AgentReady: audit any URL across 30 checks, score 0 to 5 on the AI agent readiness ladder, and generate ready-to-deploy remediation files.</desc>
+
+  <defs>
+    <!-- Canvas background -->
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070C17"/>
+      <stop offset="55%" stop-color="#0D1526"/>
+      <stop offset="100%" stop-color="#0A1320"/>
+    </linearGradient>
+
+    <!-- Subtle emerald ambient glows -->
+    <radialGradient id="glowLeft" cx="18%" cy="28%" r="48%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowRight" cx="80%" cy="52%" r="46%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Top accent line gradient -->
+    <linearGradient id="topAccent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.15"/>
+      <stop offset="35%" stop-color="#10B981" stop-opacity="0.95"/>
+      <stop offset="70%" stop-color="#34D399" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0.15"/>
+    </linearGradient>
+
+    <!-- Card background -->
+    <linearGradient id="cardBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#111C2E"/>
+      <stop offset="100%" stop-color="#0C1423"/>
+    </linearGradient>
+
+    <!-- Subtle dot grid pattern -->
+    <pattern id="dotGrid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#94A3B8" opacity="0.10"/>
+    </pattern>
+
+    <!-- Card elevation shadow -->
+    <filter id="cardShadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="18" stdDeviation="24" flood-color="#000000" flood-opacity="0.52"/>
+    </filter>
+  </defs>
+
+  <!-- Base background -->
+  <rect width="1280" height="640" fill="url(#bg)"/>
+  <rect width="1280" height="640" fill="url(#dotGrid)"/>
+  <rect width="1280" height="640" fill="url(#glowLeft)"/>
+  <rect width="1280" height="640" fill="url(#glowRight)"/>
+
+  <!-- Subtle top & bottom framing accent -->
+  <rect x="0" y="0" width="1280" height="4" fill="url(#topAccent)"/>
+
+  <!-- LEFT COLUMN: Brand & Value Proposition -->
+  <!-- AgentReady 0-5 level meter mark (exact geometry from logo.svg, scaled 1.45x) -->
+  <g transform="translate(76, 86) scale(1.45)">
+    <rect x="0" y="0"  width="48" height="7" rx="3.5" fill="#10B981" opacity="1"/>
+    <rect x="0" y="10" width="39" height="7" rx="3.5" fill="#10B981" opacity="0.80"/>
+    <rect x="0" y="20" width="30" height="7" rx="3.5" fill="#10B981" opacity="0.60"/>
+    <rect x="0" y="30" width="21" height="7" rx="3.5" fill="#10B981" opacity="0.45"/>
+    <rect x="0" y="40" width="12" height="7" rx="3.5" fill="#10B981" opacity="0.30"/>
+    <circle cx="3.5" cy="52" r="2.2" fill="#10B981" opacity="0.24"/>
+  </g>
+
+  <!-- Wordmark -->
+  <text x="176" y="144"
+        font-family="'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif"
+        font-size="62" font-weight="800" letter-spacing="-1.6" fill="#F8FAFC">Agent<tspan fill="#10B981">Ready</tspan></text>
+
+  <!-- Eyebrow / Subtitle -->
+  <text x="76" y="226"
+        font-family="'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif"
+        font-size="30" font-weight="600" letter-spacing="-0.4" fill="#E2E8F0">Is this site ready for AI agents?</text>
+
+  <!-- Description -->
+  <text x="76" y="276"
+        font-family="'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif"
+        font-size="21" font-weight="400" fill="#94A3B8">Score any URL 0–5 across 30 checks, then generate</text>
+  <text x="76" y="308"
+        font-family="'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif"
+        font-size="21" font-weight="400" fill="#94A3B8">the exact robots.txt, llms.txt &amp; .well-known/* files.</text>
+
+  <!-- Feature Pills (Row 1) -->
+  <g font-family="'Segoe UI', system-ui, -apple-system, Roboto, sans-serif" font-size="15.5" font-weight="600">
+    <!-- Pill 1 -->
+    <rect x="76" y="352" width="174" height="38" rx="19" fill="#0F2924" stroke="#10B981" stroke-opacity="0.42" stroke-width="1.2"/>
+    <circle cx="96" cy="371" r="4" fill="#10B981"/>
+    <text x="109" y="376" fill="#A7F3D0">Claude Code Skill</text>
+
+    <!-- Pill 2 -->
+    <rect x="262" y="352" width="188" height="38" rx="19" fill="#131F33" stroke="#334155" stroke-width="1.2"/>
+    <text x="282" y="376" fill="#CBD5E1">Python 3.8+ Stdlib</text>
+
+    <!-- Pill 3 -->
+    <rect x="462" y="352" width="142" height="38" rx="19" fill="#131F33" stroke="#334155" stroke-width="1.2"/>
+    <text x="533" y="376" text-anchor="middle" fill="#CBD5E1">0 Dependencies</text>
+  </g>
+
+  <!-- Feature Pills (Row 2) -->
+  <g font-family="Consolas, 'Cascadia Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" font-weight="500">
+    <rect x="76" y="406" width="528" height="44" rx="10" fill="#09101D" stroke="#1E293B" stroke-width="1.2"/>
+    <text x="94" y="433" fill="#10B981">$</text>
+    <text x="112" y="433" fill="#E2E8F0">python agent_ready_scan.py example.com</text>
+  </g>
+
+  <!-- Bottom Left Repo Attribution -->
+  <g>
+    <rect x="76" y="514" width="528" height="1" fill="#1E293B"/>
+    <circle cx="84" cy="548" r="4.5" fill="#10B981"/>
+    <text x="100" y="553"
+          font-family="Consolas, 'Cascadia Mono', ui-monospace, SFMono-Regular, Menlo, monospace"
+          font-size="16" fill="#94A3B8">github.com/matteobaccan/AgentReady</text>
+    <text x="536" y="553"
+          font-family="Consolas, 'Cascadia Mono', ui-monospace, SFMono-Regular, Menlo, monospace"
+          font-size="15" fill="#64748B">MIT</text>
+  </g>
+
+  <!-- RIGHT COLUMN: Readiness Ladder Card -->
+  <g filter="url(#cardShadow)">
+    <rect x="652" y="76" width="552" height="488" rx="18" fill="url(#cardBg)" stroke="#1E293B" stroke-width="1.5"/>
+  </g>
+
+  <!-- Card top highlight line -->
+  <rect x="676" y="76" width="504" height="2" rx="1" fill="#10B981" opacity="0.55"/>
+
+  <!-- Window chrome bar -->
+  <circle cx="684" cy="108" r="5.5" fill="#334155"/>
+  <circle cx="702" cy="108" r="5.5" fill="#334155"/>
+  <circle cx="720" cy="108" r="5.5" fill="#334155"/>
+  <text x="744" y="113"
+        font-family="Consolas, 'Cascadia Mono', ui-monospace, SFMono-Regular, Menlo, monospace"
+        font-size="13.5" fill="#64748B">0–5 Agent Readiness Ladder</text>
+
+  <!-- Verified parity badge -->
+  <rect x="1050" y="94" width="128" height="28" rx="14" fill="#0F2924" stroke="#10B981" stroke-opacity="0.45" stroke-width="1"/>
+  <text x="1066" y="113"
+        font-family="Consolas, 'Cascadia Mono', ui-monospace, SFMono-Regular, Menlo, monospace"
+        font-size="12.5" font-weight="700" fill="#34D399">20/20 PARITY</text>
+
+  <line x1="652" y1="138" x2="1204" y2="138" stroke="#1E293B" stroke-width="1"/>
+
+  <!-- Ladder Rung 5 -->
+  <g transform="translate(682, 160)">
+    <rect x="0" y="0" width="492" height="54" rx="10" fill="#0F2422" stroke="#10B981" stroke-opacity="0.45" stroke-width="1.2"/>
+    <rect x="14" y="13" width="38" height="28" rx="6" fill="#10B981"/>
+    <text x="23" y="32" font-family="Consolas, monospace" font-size="15" font-weight="700" fill="#052E16">L5</text>
+    <text x="66" y="24" font-family="'Segoe UI', system-ui, sans-serif" font-size="16" font-weight="700" fill="#F8FAFC">Agent-Native</text>
+    <text x="66" y="43" font-family="Consolas, monospace" font-size="12.5" fill="#6EE7B7">oauthDiscovery</text>
+    <rect x="336" y="21" width="140" height="12" rx="6" fill="#10B981" opacity="1"/>
+  </g>
+
+  <!-- Ladder Rung 4 -->
+  <g transform="translate(682, 224)">
+    <rect x="0" y="0" width="492" height="54" rx="10" fill="#0F192B" stroke="#1E293B" stroke-width="1"/>
+    <rect x="14" y="13" width="38" height="28" rx="6" fill="#10B981" fill-opacity="0.22"/>
+    <text x="23" y="32" font-family="Consolas, monospace" font-size="15" font-weight="700" fill="#34D399">L4</text>
+    <text x="66" y="24" font-family="'Segoe UI', system-ui, sans-serif" font-size="16" font-weight="700" fill="#E2E8F0">Agent-Integrated</text>
+    <text x="66" y="43" font-family="Consolas, monospace" font-size="12" fill="#94A3B8">apiCatalog · mcp · a2a · skills</text>
+    <rect x="336" y="21" width="140" height="12" rx="6" fill="#1E293B"/>
+    <rect x="336" y="21" width="114" height="12" rx="6" fill="#10B981" opacity="0.82"/>
+  </g>
+
+  <!-- Ladder Rung 3 -->
+  <g transform="translate(682, 288)">
+    <rect x="0" y="0" width="492" height="54" rx="10" fill="#0F192B" stroke="#1E293B" stroke-width="1"/>
+    <rect x="14" y="13" width="38" height="28" rx="6" fill="#10B981" fill-opacity="0.16"/>
+    <text x="23" y="32" font-family="Consolas, monospace" font-size="15" font-weight="700" fill="#34D399">L3</text>
+    <text x="66" y="24" font-family="'Segoe UI', system-ui, sans-serif" font-size="16" font-weight="700" fill="#E2E8F0">Agent-Readable</text>
+    <text x="66" y="43" font-family="Consolas, monospace" font-size="12" fill="#94A3B8">markdownNegotiation</text>
+    <rect x="336" y="21" width="140" height="12" rx="6" fill="#1E293B"/>
+    <rect x="336" y="21" width="88" height="12" rx="6" fill="#10B981" opacity="0.64"/>
+  </g>
+
+  <!-- Ladder Rung 2 -->
+  <g transform="translate(682, 352)">
+    <rect x="0" y="0" width="492" height="54" rx="10" fill="#0F192B" stroke="#1E293B" stroke-width="1"/>
+    <rect x="14" y="13" width="38" height="28" rx="6" fill="#10B981" fill-opacity="0.12"/>
+    <text x="23" y="32" font-family="Consolas, monospace" font-size="15" font-weight="700" fill="#34D399">L2</text>
+    <text x="66" y="24" font-family="'Segoe UI', system-ui, sans-serif" font-size="16" font-weight="700" fill="#E2E8F0">Bot-Aware</text>
+    <text x="66" y="43" font-family="Consolas, monospace" font-size="12" fill="#94A3B8">robotsTxtAiRules · contentSignals</text>
+    <rect x="336" y="21" width="140" height="12" rx="6" fill="#1E293B"/>
+    <rect x="336" y="21" width="62" height="12" rx="6" fill="#10B981" opacity="0.48"/>
+  </g>
+
+  <!-- Ladder Rung 1 -->
+  <g transform="translate(682, 416)">
+    <rect x="0" y="0" width="492" height="54" rx="10" fill="#0F192B" stroke="#1E293B" stroke-width="1"/>
+    <rect x="14" y="13" width="38" height="28" rx="6" fill="#10B981" fill-opacity="0.09"/>
+    <text x="23" y="32" font-family="Consolas, monospace" font-size="15" font-weight="700" fill="#34D399">L1</text>
+    <text x="66" y="24" font-family="'Segoe UI', system-ui, sans-serif" font-size="16" font-weight="700" fill="#E2E8F0">Basic Web Presence</text>
+    <text x="66" y="43" font-family="Consolas, monospace" font-size="12" fill="#94A3B8">robotsTxt · sitemap</text>
+    <rect x="336" y="21" width="140" height="12" rx="6" fill="#1E293B"/>
+    <rect x="336" y="21" width="36" height="12" rx="6" fill="#10B981" opacity="0.34"/>
+  </g>
+
+  <!-- Card Footer Status -->
+  <line x1="652" y1="494" x2="1204" y2="494" stroke="#1E293B" stroke-width="1"/>
+  <text x="682" y="534"
+        font-family="Consolas, 'Cascadia Mono', ui-monospace, SFMono-Regular, Menlo, monospace"
+        font-size="13.5" fill="#10B981">[PASS]</text>
+  <text x="740" y="534"
+        font-family="Consolas, 'Cascadia Mono', ui-monospace, SFMono-Regular, Menlo, monospace"
+        font-size="13.5" fill="#94A3B8">22 core + 8 extended checks · 12 templates</text>
+</svg>

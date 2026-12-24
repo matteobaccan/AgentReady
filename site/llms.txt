@@ -1,0 +1,15 @@
+# AgentReady
+
+> A Claude Code skill and zero-dependency Python scanner that answers "is this site ready for AI agents?": it scores any URL 0-5 across 30 checks and generates the robots.txt, llms.txt, .well-known/* files and server rules needed to move up.
+
+## Docs
+
+- [README](https://github.com/matteobaccan/AgentReady/blob/main/README.md): install, usage, the ladder, templates
+- [Checks reference](https://github.com/matteobaccan/AgentReady/blob/main/skills/agent-ready/references/checks.md): all 30 checks with probe, pass condition, fix and spec link
+- [Levels reference](https://github.com/matteobaccan/AgentReady/blob/main/skills/agent-ready/references/levels.md): the 0-5 ladder and a prioritised backlog
+- [Methodology](https://github.com/matteobaccan/AgentReady/blob/main/docs/METHODOLOGY.md): how the scoring model was recovered and validated
+
+## Optional
+
+- [Sources](https://github.com/matteobaccan/AgentReady/blob/main/docs/SOURCES.md): every specification relied on
+- [Decisions](https://github.com/matteobaccan/AgentReady/blob/main/docs/DECISIONS.md): project decisions and their rationale

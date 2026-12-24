@@ -8,6 +8,7 @@ things that would make that happen:
 
   * every JSON template parses
   * every SVG is well-formed XML
+  * the GitHub social preview is a 1280x640 PNG under 1 MB
   * every asset SKILL.md and README.md point at exists on disk
   * no template has lost its {{PLACEHOLDER}} markers (a template with real
     values baked in would ship someone else's domain)
@@ -23,6 +24,7 @@ import glob
 import json
 import os
 import re
+import struct
 import sys
 import xml.dom.minidom
 
@@ -72,6 +74,25 @@ def main():
             xml.dom.minidom.parse(f)
         except Exception as e:
             problems.append("%s: malformed SVG -- %s" % (rel(f), e))
+
+    # 3b. The GitHub social preview obeys GitHub's limits: < 1 MB, 1280x640 PNG
+    preview = os.path.join(ROOT, "docs", "assets", "social-preview.png")
+    checked += 1
+    if not os.path.exists(preview):
+        problems.append("%s: missing" % rel(preview))
+    else:
+        size = os.path.getsize(preview)
+        if size >= 1024 * 1024:
+            problems.append("%s: %d bytes -- GitHub rejects social previews "
+                            "of 1 MB or more" % (rel(preview), size))
+        with open(preview, "rb") as fh:
+            head = fh.read(24)
+        if head[:8] != b"\x89PNG\r\n\x1a\n":
+            problems.append("%s: not a PNG" % rel(preview))
+        else:
+            w, h = struct.unpack(">II", head[16:24])
+            if (w, h) != (1280, 640):
+                problems.append("%s: %dx%d, expected 1280x640" % (rel(preview), w, h))
 
     # 4. Templates still look like templates
     for name in MUST_TEMPLATE:
